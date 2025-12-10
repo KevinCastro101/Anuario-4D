@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anuario 4°D - INSUCO 2024</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+      display: flex;
+      flex-direction: row;
+      min-height: 100vh;
+    }
+
+    h1 {
+      color: #2b4b77;
+      border-bottom: 2px solid #2b4b77;
+      padding-bottom: 5px;
+    }
+
+    /* ====== PORTADA ====== */
+    #portada {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #2b4b77;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 1000;
+      transition: opacity 0.8s ease;
+    }
+
+    #portada img {
+      width: 120px;
+      height: 120px;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      border: 3px solid white;
+      object-fit: cover;
+    }
+
+    #portada h1 {
+      border: none;
+      color: white;
+      font-size: 2em;
+      margin: 0;
+    }
+
+    #portada p {
+      font-size: 1.2em;
+      margin-bottom: 30px;
+    }
+
+    #entrarBtn {
+      background-color: white;
+      color: #2b4b77;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 25px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    #entrarBtn:hover {
+      background-color: #cdd8ee;
+    }
+
+    /* ====== MENÚ ====== */
+    nav {
+      background-color: #2b4b77;
+      color: white;
+      width: 250px;
+      min-height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+      position: fixed;
+      overflow-y: auto;
+      display: none;
+    }
+
+    nav.mostrar { display: block; }
+
+    nav h2 { text-align: center; font-size: 20px; margin-bottom: 20px; }
+
+    nav ul { list-style: none; padding: 0; }
+    nav ul li { margin: 10px 0; }
+
+    nav ul li button {
+      width: 100%;
+      padding: 10px;
+      background-color: #3c5f99;
+      border: none;
+      color: white;
+      text-align: left;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    nav ul li button:hover { background-color: #5179c2; }
+
+    /* ====== CONTENIDO ====== */
+    main {
+      margin-left: 260px;
+      padding: 20px;
+      flex: 1;
+      box-sizing: border-box;
+      display: none;
+    }
+
+    main.mostrar { display: block; }
+
+    section {
+      display: none;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    section.active { display: block; }
+
+    .fotos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+
+    .fotos img {
+      width: 350px;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #ccc;
+    }
+
+    .fotos2 img {
+      width: 450px;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #ccc;
+    }
+ 
+    /* ====== Colores suaves para Dedicatorias ====== */
+#dedicatorias p:nth-of-type(1) { background-color: #fde2e4; }   /* rosado pastel */
+#dedicatorias p:nth-of-type(2) { background-color: #fff1e6; }   /* durazno claro */
+#dedicatorias p:nth-of-type(3) { background-color: #e2f0cb; }   /* verde suave */
+#dedicatorias p:nth-of-type(4) { background-color: #cdeffd; }   /* celeste pastel */
+#dedicatorias p:nth-of-type(5) { background-color: #f0e6ff; }   /* lila suave */
+#dedicatorias p:nth-of-type(6) { background-color: #f9e0ff; }   /* lavanda rosada */
+#dedicatorias p:nth-of-type(7) { background-color: #e8faff; }   /* azul hielo */
+#dedicatorias p:nth-of-type(8) { background-color: #fff5d6; }   /* amarillo crema */
+#dedicatorias p:nth-of-type(9) { background-color: #e7ffe7; }   /* verde menta */
+#dedicatorias p:nth-of-type(10) { background-color: #f2b8b8; }  /* beige suave */
+#dedicatorias p:nth-of-type(11) { background-color: #ffe4e1; }  /* rosa muy suave */
+#dedicatorias p:nth-of-type(12) { background-color: #e0fff9; }  /* aqua pastel */
+#dedicatorias p:nth-of-type(13) { background-color: #90d6d1; }  /* aqua pastel */
+#dedicatorias p:nth-of-type(14) { background-color: #a6e2ee; }  /* aqua pastel */
+
+#dedicatorias p {
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  line-height: 1.6;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#dedicatorias p:hover {
+  transform: scale(1.01);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+
+    .audio-container {
+      margin-top: 20px;
+      background-color: #eef3fa;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        position: relative;
+        width: 100%;
+        height: auto;
+      }
+      main { margin-left: 0; }
+      nav ul li button { text-align: center; }
+    }
+
+   .video-container {
+  width: 100%;
+  max-width: 800px; /* opcional: tamaño máximo */
+  margin: 15px 0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.video-container video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+    img.zoomable {
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+img.zoomable:active {
+  transform: scale(2);
+  z-index: 1000;
+}
+  </style>
+</head>
+<body>
+
+
+  <!-- ====== PORTADA ====== -->
+  <div id="portada">
+    <img src="logo.png.jfif" alt="Logo INSUCO">
+    <h1>Anuario 4°D - INSUCO 2024</h1>
+    <p>Administración en Logística</p>
+    <button id="entrarBtn">Entrar al Anuario</button>
+  </div>
+
+  <!-- ====== MENÚ ====== -->
+  <nav id="menu">
+    <h2>Anuario 4°D</h2>
+    <ul>
+      <li><button onclick="mostrarSeccion('resena')">Reseña del Curso</button></li>
+      <li><button onclick="mostrarSeccion('aniversario')">Aniversario Liceo</button></li>
+      <li><button onclick="mostrarSeccion('titulos')">Entrega de Títulos</button></li>
+      <li><button onclick="mostrarSeccion('investidura')">Ceremonia de Investidura</button></li>
+      <li><button onclick="mostrarSeccion('profesor')">Día del Profesor</button></li>
+      <li><button onclick="mostrarSeccion('baile')">Último Baile</button></li>
+      <li><button onclick="mostrarSeccion('despedida')">Despedida Profesora Jefe</button></li>
+      <li><button onclick="mostrarSeccion('dedicatorias')">Dedicatorias</button></li>
+      <li><button onclick="mostrarSeccion('video')">Video</button></li>
+      <li><button onclick="mostrarSeccion('fichas')">Ficha por Estudiante</button></li>
+    </ul>
+  </nav>
+
+  <!-- ====== CONTENIDO ====== -->
+  <main id="contenido">
+
+    <section id="resena" class="active">
+      <h1>Reseña del Curso</h1>
+      <p>Durante el año 2024 en las aulas del INSUCO se forma un curso Técnico Profesional con especialidad en Administración en Logística que recibió por nombre el “4º D” el cuál quedó conformado con estudiantes que venían de diferentes 2º medios. Este nuevo curso TP tuvo algunas dificultades con sus profesores jefes, incluso lideraron una movilización interna, que trajo varias consecuencias… y que llevó finalmente en julio del 2024 a quien lideraría al curso hasta hoy, a mí la profesora Gladys. Y aunque no iniciamos nuestra relación con el pie derecho como se dice, eso lentamente cambió…</p>
+      <p>Que puedo contar de este maravilloso curso, bueno empecemos por lo básico. Mayoritariamente compuesto por mujeres (14) y un número menor de hombres (6), es un grupo muy heterogéneo y diverso, que sin embargo funciona a la perfección. Cada uno de sus miembros aporta desde sus propios talentos y su propia personalidad. Aunque a veces pareciera que no te escuchan, lo cierto es que sí lo hacen. Y aunque tienen la actitud propia de  la adolescencia son capaces de motivarse y mucho. Este curso se ha caracterizado por su buen comportamiento y excelente calificaciones, su mayor problema siempre fue la puntualidad, el llegar a las 8 de la mañana no es cosa del 4ºD… Espero que eso vaya mejorando en el transcurso de su camino universitario y/o profesional.</p>
+      <div class="fotos"><img src="inicioaño-20251027-WA0176.jpg" class="zoomable"><img src="curso-20251027-WA0152.jpg" class="zoomable"></div>
+      <p>Lograron cosas muy lindas durante estos dos años que compartieron como curso, se organizaron para reunir fondos, afiataron su relación de compañeros, ganaron las alianzas 2025, bailaron hermosamente para sus padres y tienen una relación armoniosa hasta hoy. Y aunque existieron problemas de convivencia, en la práctica existe una relación respetuosa y cariñosa entre todos.</p>
+      <p>Algo que nos caracterizó es que somos geniales organizando convivencias, no necesitábamos días espaciales, cualquier consejo de curso era un motivo para compartir algo para comer y beber (no alcohol), reír y conversar.</p>
+      <div class="fotos"><img src="curso2-20251027-WA0171.jpg" class="zoomable"><img src="bienvenida-20251027-WA0147.jpg" class="zoomable"></div>
+    </section>
+
+    <section id="aniversario">
+      <h1>Aniversario Liceo</h1>
+      <p>Este año se celebró el aniversario INSUCO a modo cumpleaños. Realizamos una convivencia entretenida con torta y canto. Comimos rico, vinieron apoderados ayudarnos a preparar todo, lo pasamos genial, nos reímos y compartimos un momento muy agradable.</p>
+      <div class="fotos"><img src="convi-20251027-WA0186.jpg" class="zoomable"><img src="aniversario1-20251027-WA0088.jpg" class="zoomable"></div>
+      <p>Las alianzas fueron otra cosa, participaron con harto entusiasmo, se unieron con el otro cuarto medio de la especialidad (quizás impensado jijiji) le pusieron mucha energía, se motivaron y todo el trabajo rindió frutos de los buenos porque GANARON!</p>
+      <div class="fotos"><img src="copa2-20251106-WA0004.jpg" class="zoomable"><img src="convivenciaani-20251027-WA0092.jpg" class="zoomable"></div>
+    </section>
+
+    <section id="titulos">
+      <h1>Entrega de Títulos</h1>
+      <p>Fue la primera ceremonia de 4º medio antes de la finalización del año. Se realizó en el DUOC y tristemente no pudieron asistir los padres y apoderados, pero la comunidad del liceo sí estuvo presente y se transformó en algo muy lindo y significativo.</p>
+       <div class="fotos"><img src="titulostodos-20251027-WA0134.jpg" class="zoomable"><img src="titulos2-20251027-WA0120.jpg" class="zoomable"></div>
+      <p>Si bien no había mucho entusiasmo al inicio con esta ceremonia, terminamos todos felices y emocionados. Recibir un diploma que certifica estudios no es menor, y fueron los primeros pasos para la formación profesional certificada. Cada uno de ustedes se ha preparado con todas las competencias, y llevan la delantera para el mundo laboral. Espero les sea de utilidad.</p>
+      <div class="fotos2"><img src="titulosprofe-20251027-WA0025.jpg" class="zoomable"><img src="titulos4-20251027-WA0126.jpg" class="zoomable"></div>
+    </section>
+
+    <section id="investidura">
+      <h1>Ceremonia de Investidura</h1>
+      <p>Sus padres asistieron orgullosos a la ceremonia de Investidura realizada durante el mes de agosto. Fue como la previa de la Licenciatura, todos elegantemente uniformados; ellas hermosas ellos guapos. Y la felicidad de sus apoderados en cada rincón del Liceo. Acompañándoles como lo han hecho desde que iniciaron su educación hace ya 13 años atrás. Seguramente para ellos fue un abrir y cerrar de ojos cuando los dejaron en su primer día de escuela y ahora ad portas de terminar su 4º medio. Imagino esa emoción inconmensurable.</p>
+       <div class="fotos"><img src="cursocompleto-20251027-WA0032.jpg" class="zoomable"><img src="inves1-20251027-WA0036.jpg" class="zoomable"></div>
+      <p>Durante la ceremonia se escucharon discursos, que los invitaba a terminar el año escolar de la mejor forma, de asistir con entusiasmo los últimos meses del año y a no terminar el ciclo sin realizar su práctica profesional y consiguiente Titulación, que a ustedes les correspondería en octubre del año 2026, donde por supuesto espero verles y abrazarles una vez más.</p>
+      <div class="fotos"><img src="inves2-20251027-WA0040.jpg" class="zoomable"><img src="inves3-20251027-WA0052.jpg" class="zoomable"></div>
+    </section>
+
+    <section id="profesor">
+      <h1>Día del Profesor</h1>
+      <p>Aaaawwwww… Totalmente inesperada la sorpresa chiquillos. Nunca lo esperé y me dio mucha emoción. Fui la envidia en la sala de profes, las flores, los regalos y la torta! Todos me preguntaban de dónde habían salido. “Ya no se ven éstas cosas, siéntete bendecida” fueron algunos de los comentarios</p>
+      <div class="fotos"><img src="diaprofe1-20251027-WA0041.jpg" class="zoomable"><img src="diaprofe2-20251027-WA0034.jpg" class="zoomable"></div>
+      <p>“Gracias por siempre estar para nosotros cuando la necesitamos, por tenernos paciencia cuando no nos ponemos de acuerdo en algo y ayudar a resolver conflictos…” parte de la tarjeta, casi lloro.</p>
+      <p>Me siento pagada.</p>
+      <div class="fotos"><img src="curso3-20251105-WA0064(1).jpg" class="zoomable"></div>
+    </section>
+
+    <section id="baile">
+      <h1>Último Baile</h1>
+      <p>Tan tan tan tarataán… </p>
+      <p>Tan tan tan tarataán…</p>
+      <p>Tan tan tan tarataán…</p>
+      <div class="video-container">
+    <video controls>
+      <source src="Videoo 2025-10-26 at 22.42.25.mp4" type="video/mp4">
+      Tu navegador no soporta la reproducción de video.
+    </video>
+  </div>
+      <p>Música que creo que resuena una y otra vez en mí y en varios miembros de la comunidad educativa jijiji, creo que fueron el curso que más ensayó su baile de la diablada, y la verdad chiquillos es que se notó y mucho. El baile fue el más coordinado y tuvo muchos elementos coreográficos que lo hizo único y muy lindo.</p>
+      <div class="fotos"><img src="ultibaile-20251027-WA0043.jpg" class="zoomable"><img src="baile1-20251027-WA0045.jpg" class="zoomable"></div>
+      <p>Toda la comunidad educativa los acompañó en éste su último baile como estudiantes del liceo INSUCO, y la emoción embargó a sus a sus profesores, a sus familias que estoy segura recordaron la primera vez que a sus cortos años bailaron para ellos en el acto de la escuela, y a ustedes mismos. Vi a muchos muy emocionados, contentos pero por sobre todo felices de haber alcanzado la meta: bailar y hacerlo bien.  Tal como les escribí terminado el baile, fue la culminación de una actividad hermosa que puso a prueba la perseverancia y el trabajo en equipo. Atesoren la experiencia como un recuerdo de esta etapa y en un futuro compártanla con sus amistades, parejas, hijos, hijas o sobrinos…</p>
+      <div class="fotos"><img src="baile2-20251027-WA0017.jpg" class="zoomable"><img src="baile3-20251027-WA0018.jpg" class="zoomable"></div>
+    </section>
+
+    <section id="despedida">
+      <h1>Despedida Profesora Jefe</h1>
+      <p>Y llegó el día…  ese que mencioné muchas veces en clases y me miraban con cara de incredulidad, seguro algunos lo esperaron con ansias, otros lo veían muy lejano y otros no se dieron ni cuenta cómo pasó. Pero llegó y hoy nos despedimos.</p>
+      <p>Quien lo hubiese pensado el año 2024, cuando tuvimos un inicio bastante complejo por llamarlo así,  que la emoción nos embargaría hasta las lágrimas,  y que los sentimientos que sentimos hoy serían muy genuinos. Nunca creí que yo cerraría este ciclo con ustedes, pero me asumí el desafío con mucho profesionalismo, y al poco andar ya no sólo era una tarea del trabajo, sino una aventura bastante entretenida, porque el tiempo que compartimos durante este casi año y medio, fue un aprendizaje de conocernos, de hacer cosas, entendernos y  por qué no querernos, cada uno de ustedes ha dejado una huella en mí que será difícil de olvidar.</p>
+      <p>Me propuse reconstruir un grupo heterogéneo y convertirlo en un curso funcional, no me fatigué de motivarlos y ayudarlos a organizarse en las diferentes metas que se  iban imponiendo. No claudiqué en guiarlos en todas las tareas que debían de realizar, no sólo porque debían hacerlo sino porque creo firmemente que cada uno de ustedes tiene un potencial maravilloso, con el que podrán alcanzar absolutamente todas las metas que se propongan.</p>
+      <p>Hoy nos despedimos de este hermoso ciclo que es la enseñanza media, pero no es el fin, por el contrario es el inicio de una aventura mayor y que requiere de coraje y alegría. Existe una frase que me encanta y quiero compartírselas “La vida es lo que nos pasa mientras la planificamos”, por eso los invito a vivir con entusiasmo cada una de las etapas que se le viene por delante. Recordar que no siempre las cosas son sencillas o simples, sino que por el contrario toman tiempo y requieren de trabajo y lo más importante cada uno de ustedes tiene lo que se necesita para triunfar. Y por sólo me queda decir ánimo y éxito!</p>
+      <p>Con cariño.</p>
+      <p>Profesora Gladys Rodríguez V.</p>
+    </section>
+
+    <section id="dedicatorias">
+      <h1>Dedicatorias</h1>
+      <p>Me di a la tarea que algunos de sus profesores y asistentes escribieran unas palabras de despedida para ustedes… espero les emocionen tanto como a mí.</p>
+    <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+      <p>Queridas y queridos estudiantes de cuarto medio D
+        Desde hace algunas semanas les vengo diciendo esto, lo mucho que voy a
+        extrañar a cada uno de ustedes. Extrañaré verlos entrar a la sala con sus bromas,
+        sus comentarios ingeniosos, sus silencios cómplices, las clases en las que
+        reflexionábamos temas más profundos y también esas clases que, por distintos
+        motivos fue imposible avanzar en temas académicos, pero avanzábamos en el
+        vínculo que se generó entre ustedes y yo. Quiero que sepan que cada una de las
+        clases las disfruté y que hicieron muy ameno mi primer año ejerciendo la
+        docencia. No saben cuánto orgullo siento de verlos llegar hasta aquí. Me
+        enseñaron tanto, mucho más de lo que imaginan, me hicieron recordar, una y otra
+        vez, por qué elegí la profesión que elegí y lo mucho que me gusta ser profesora.
+        Hoy no quiero hablarles de notas ni de contenidos. Quiero hablarles de lo
+        importante que es vivir, que no teman equivocarse, porque de los errores
+        aprendemos, permitiendo así que afloren las mejores versiones de uno mismo.
+        Que jamás se olviden de soñar en grande, pero tampoco olviden lo importante que
+        es disfrutar lo que creemos que es pequeño. Decirles que no pierdan nunca la
+        bondad, el carácter, la empatía y la alegría que los distingue.
+        Gracias por dejarme acompañarlos en este tramo tan importante de la manera en
+        la que me permitieron hacerlo. Gracias por su confianza, por su cariño y por
+        dejarme ser parte de sus historias. Los llevo en el corazón, siempre.
+        Con todo mi cariño y orgullo, Profesora Katherine Soto.</p>
+
+    <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <p>Recuerdo la pasión y la fuerza que demostraron el año pasado, cuando alzaron la voz por
+         aquello que consideraban justo. Esa energía, esa revolución propia de su etapa, reflejaba
+         no solo su ímpetu, sino también su compromiso con lo que creen.
+         Este año ha pasado volando. Ha sido un período de crecimiento, no solo en
+         conocimientos, sino también en madurez y responsabilidad. Han enfrentado desafíos, han
+         vivido momentos difíciles, pero aquí están, llegando al final de una etapa importante, con
+         la frente en alto y la satisfacción de haberlo logrado.
+         Los felicito por todo lo que han conseguido. Estoy convencido de que esto no es el final,
+         sino el comienzo de un camino lleno de oportunidades, aprendizajes y nuevas
+         experiencias.
+        Les deseo el mayor de los éxitos en todo lo que venga. Que mantengan siempre la misma
+        pasión, curiosidad y coraje que los caracterizan.
+        Un abrazo grande y todo mi cariño,
+        Queridos colegas logísticos.
+        Profesor Leonardo Calderón.</p>
+       <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+      <p>Buenas tardes profe, gracias por considerarnos, mis breves palabras:
+        "Queridos estudiantes, han dado un primer paso hacia una vida adulta, la vida adulta es dura, pero también un camino lleno de sueños y esperanzas, si por alguna razón te caes, levántate, si vuelves a caer, vuelve a levantarte, nunca renuncies a tus sueños, ellos son tu motor, que ese motor nunca se detenga, quizás en algún momento puedes que lo pierdas todo, pero jamás pierdas tus sueños
+         Con cariño, una persona que les quiere y estima con el alma.
+         Profesor Jorge Arellano.</p>
+       <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <p>Hola estudiantes del 4° D, ¿qué tal?
+         Así es que ha llegado el momento de la despedida.
+         Lo primero que quiero decirles es que, espero de todo corazón que cada una y
+         cada uno de ustedes, “haya llegado a tiempo a recibir este saludo”.
+         Felicito el respeto, la atención y el entusiasmo del grupete.
+         Por otro lado, le invito a recordar que de usted depende superar las dificultades y
+         que cada paso, ojalá pensado, que usted da, lo acerca a su independencia y a
+         impactar positivamente en su entorno.
+         Le invito a ganarle a la pereza, al “da lo mismo” y al celular. Regule con asertividad
+         su actuar y disfrute de las buenas nuevas en la otra etapa de la vida que se está
+         aproximando rápidamente.
+         Me despido con cariño y buenos deseos para ustedes.
+         Profesora Elizabeth Espinoza Soto (de Matemáticas).</p>
+        <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <p>Estimado 4° Medio D 
+         como paradocente, me siento orgulloso de haberlos visto crecer y madurar a lo largo de estos años.
+         Guardo con aprecio todos los momentos compartidos con todos y cada uno de udes dejará un recuerdo en mi .
+         Fueron Un poco porfiados, otros cariñosos ,otros buena onda pero como todos en algún momento .
+         Ojalá esta despedida sea el inicio de grandes logros y hermosas experiencias para todos .
+         Y como último 
+         Recuerden que más que un paradocente acá tiene un amigo ,o un tío como siempre me llamaron para lo que necesiten 
+         ¡Mis mejores deseos para cada uno de ustedes! 
+         Su paradocente. Rodrigo Beltrán.</p>
+       <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <p>Querido 4º D
+         Siempre les he dicho que los quiero mucho, que se que lograrán lo que quieran con sus vidas, y ahora que llego el momento de despedirnos, estoy más que seguro que asi será
+         Ha sido una gran aventura ser su profesor y tratar de enseñarles algo de inglés, se que los voy a extrañar mucho!
+         Mucho exito!
+         Los quiero mucho. Profe Rodrigo Bocca. </p>
+        
+       <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+    
+    </section>
+
+    <section id="video">
+      <h1>Video</h1>
+      <video width="100%" height="400" controls>
+        <source src="Video 2025-11-06 at 23.54.33" type="video/mp4">
+        Tu navegador no soporta video.
+      </video>
+    </section>
+
+    <section id="fichas">
+      <h1>Ficha por Estudiante</h1>
+      <p>Descripcion de cada uno de ustedes.</p>
+
+      <P>Nombre Oficial: Kimberly Aguilera</p>
+         Le dicen: Kim</p>
+         Se destaca por: Mandar… en diferentes ocasiones</p>
+         Regalo útil: Maquillaje</p>
+         Frase de Regalo: Recuerda siempre que puedes alcanzar tus metas y seguir con tus planes,
+         pase lo que pase.</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+      
+
+      <P>Nombre Oficial: Sofía Arancibia</p>
+
+         <p>Le dicen: Sofía</p>
+
+         Se destaca por: Participar, en todo</p>
+
+         Regalo útil: Una plancha para el pelo</p>
+
+         Frase de Regalo: Querida Sofía, muchas gracias por tu apoyo, tus conversas y la ayuda que
+         siempre brindaste para todo lo que organizamos. Eres una líder innata.</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+        
+      <P>Nombre Oficial: Greiss Bustos</p>
+         Le dicen: La Greiss</p>
+         Se destaca por: Decir lo que piensa</p>
+         Regalo útil: Audífonos</p>
+         Frase de Regalo: Querida Greiss no olvidaré tu sinceridad y tus frases escuetas, aunque te
+         gusta no destacar, tu timidez nunca será un obstáculo.</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <P>Nombre Oficial: Alonso Castillo</p>
+         Le dicen: Alonso</p>
+         Se destaca por: su responsabilidad</p>
+         Regalo útil: Algo para la lluvia</p>
+         Frase de Regalo: Sólo una persona con tu carácter afable logra incluirse también a un grupo
+         nuevo, en un liceo nuevo y en una ciudad nueva, prueba superada, estás listo para el éxito!</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <P>Nombre Oficial: Anhais Cimarro</p>
+         Le dicen: Anhais</p>
+         Se destaca por: Todo… literal</p>
+         Regalo útil: Planificador</p>
+         Frase de Regalo: Anhais, eres una gestora innata, tienes una meta, trazas el camino y esquivas
+         las dificultades y además con dulzura, gracias por apoyarme en todo. Mucho éxito!</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <P>Nombre Oficial: Gabrielle Cisternas</p>
+         Le dicen: Gabrielle</p>
+         Se destaca por: las manualidades</p>
+         Regalo útil: Maquillaje</p>
+         Frase de Regalo: Espero que logres convertirte en la profesional que has soñado, y que triunfes
+         en lo propuesto.</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <P>Nombre Oficial: Constanza Contreras</p>
+         Le dicen: Cony</p>
+         Se destaca por: Liderar</p>
+         Regalo útil: Labial</p>
+         Frase de Regalo: Si necesitaba algo la Cony estaba dispuesta a realizarlo, con rasgos únicos de
+         quien nació para no ser uno más de entre la multitud, sino para destacar. El triunfo te espera.</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <P>Nombre Oficial: José Luis Galindo</p>
+         Le dicen: Jose</p>
+         Se destaca por: Pelusear (hacer travesuras)</p>
+         Regalo útil: Pañales</p>
+         Frase de Regalo: Josesillo la vida tiene caminos muy complejos que no siempre entendemos, y
+         tú estás por vivir experiencias muy potentes, pero tienes las herramientas para sortearlas, no
+         lo olvides nunca.</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <p>Nombre Oficial: Víctor Gómez</p>
+         Le dicen: Víctor</p>
+         Se destaca por: Llegar muy temprano</p>
+         Regalo útil: horas de videojuego</p>
+         Frase de Regalo: Víctor tú eres la calma echa hombre, pausado, cansino, tranquilo, gracias por
+         darnos esas emociones en un mundo lleno de gente alterada…</p>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <P>Nombre Oficial: Kevin González</p>
+         Le dicen: Kevin</p>
+         Se destaca por: Quietud</p>
+         Regalo útil: Jockey</p>
+         Frase de Regalo: Créete el cuento Kevin, eres capaz de alcanzar grandes cosas y los sueños que
+         tienes en mente…</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <P>Nombre Oficial: Benjamín Guerrero</p>
+         Le dicen: Benja</p>
+         Se destaca por: Pelusear nivel 2.0</p>
+         Regalo útil: Que lo retiren de clases</p>
+         Frase de Regalo: Si existe un líder masculino en el curso, ese eres tú, capaz y no lo sabes, sólo
+        falta pulir tu discurso y la excesiva sinceridad, pero vas por buen camino.</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <P>Nombre Oficial: Magdalena Molina</p>
+         Le dicen: Magda</p>
+         Se destaca por: Su dulzura</p>
+         Regalo útil: Horas de sueño</p>
+         Frase de Regalo: Magda tu ternura contagia cada rincón, tu honestidad y la forma en la que te
+         relacionas se agradece por el trato y te permitirá encontrar un lugar donde desenvolverte con
+         éxito.</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <P>Nombre Oficial: Sofía Pallero</p>
+         Le dicen: Sofi</p>
+         Se destaca por: sus outfit (no uniforme)</p>
+         Regalo útil: Labial rojo</p>
+         Frase de Regalo: Sofía agradezco siempre la amabilidad y respeto con el que te relacionabas
+         conmigo y los demás, ese trato afable y cordial te abrirá muchas puertas en el camino de la
+         vida, a no decaer y seguir adelante.</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <P>Nombre Oficial: Jordan Riquelme</p>
+         Le dicen: el Jordan</p>
+         Se destaca por: tener horario de oficina</p>
+         Regalo útil: días de asistencia</p>
+         Frase de Regalo: Agradezco la humildad con que te relacionas con todos, algunos creen que
+         esa virtud está en retroceso en la sociedad actual, pero se equivocan, es un valor muy
+         importante no lo pierdas nunca.</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <P>Nombre Oficial: Fernanda Rosas</p>
+         Le dicen: Feña</p>
+         Se destaca por: Trabajo académico</p>
+         Regalo útil: Audífonos</p>
+         Frase de Regalo: Fernanda mi pepe grillo, siempre recordando todo, trabajo silencioso pero
+         muy relevante para el curso, gracias por tu apoyo, cualquier meta que te propongas la
+         alcanzarás. Éxito!</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <P>Nombre Oficial: Antonella Sepúlveda</p>
+         Le dicen: Haru</p>
+         Se destaca por: Trabajo académico</p>
+         Regalo útil: una frazadita</p>
+         Frase de Regalo: Tu timidez en público no logra eclipsar los talentos, falta que te lo creas… eres
+         una líder tras bambalinas, sal al escenario no esperes más. Conoceremos cosas grandiosas de
+         ti!</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <P>Nombre Oficial: Danais Soto</p>
+         Le dicen: Danais</p>
+         Se destaca por: su sonrisa</p>
+         Regalo útil: clases en el patio</p>
+         Frase de Regalo: Danais que la vida te regale momentos bellos junto a quienes amas, pero por
+         sobre todo no olvides que tú sólo mereces lo mejor.</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <P>Nombre Oficial: Magdalena Soto</p>
+         Le dicen: Magda</p>
+         Se destaca por: tener horario de oficina</p>
+         Regalo útil: una carterita</p>
+         Frase de Regalo: Magda tu autonomía y sinceridad es admirable, gracias por siempre estar
+         conmigo en lo que se necesitaba durante las diferentes actividades, mucho éxito en lo que te
+         propongas.</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <P>Nombre Oficial: Constanza Vásquez</p>
+         Le dicen: Cony</p>
+         Se destaca por: Sinceridad</p>
+         Regalo útil: una baquita</p>
+         Frase de Regalo: Admiro tu perseverancia y tu capacidad para reponerte en la adversidad. No
+         pierdas nunca eso. Empieza a brillar con luz propia!</P>
+      <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+      <P>Nombre Oficial: Krishnna Carrizzo</p>
+         <P>Le dicen: Krishnna</p>
+         <P>Se destaca por: Decir lo que piensa</p>
+         <P>Regalo útil: cepillo de pelo</p>
+         <P>Frase de Regalo: Krishnna agradezco nuestras conversas y la confianza, espero sigas triunfando
+         en todo lo que te propongas en tu vida. Y que te conviertas en la profesional que sueñas, éxito!</P>
+       <p>______________________________________________________________________________________________________________________________________________________________________________</p>
+
+
+      
+    </section>
+  </main>
+
+  <script>
+    function mostrarSeccion(id) {
+      const secciones = document.querySelectorAll("section");
+      secciones.forEach(sec => sec.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const portada = document.getElementById("portada");
+    const menu = document.getElementById("menu");
+    const contenido = document.getElementById("contenido");
+    const entrarBtn = document.getElementById("entrarBtn");
+
+    entrarBtn.addEventListener("click", () => {
+      portada.style.opacity = "0";
+      setTimeout(() => {
+        portada.style.display = "none";
+        menu.classList.add("mostrar");
+        contenido.classList.add("mostrar");
+      }, 800);
+    });
+  </script>
+
+</body>
+</html>
